@@ -1,10 +1,18 @@
-from flask import flask
+from flask import Flask
 
-app = flask(_name_)
+app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "Привет, это тестовый сайт"
+    return "<h1>Привет, это тестовый сайт</h1>"
+
+@app.route("/bio")
+def bio():
+    return "<b><h3>Немного о нас</h3></b>"
+
+@app.route("/contacts")
+def contacts():
+    return "<b><h3>Мы делаем репозиторий</h3></b>"
 
 if __name__ == "__main__":
     app.run(debug=True)
